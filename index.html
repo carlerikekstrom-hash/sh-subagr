@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SH Sub Agreement">
+<meta name="description" content="Swedish Hammer LLC — Subcontractor Agreement Builder.">
+<title>Swedish Hammer | Subcontractor Agreement</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #0d1b2a;
+  --navy-mid:    #162436;
+  --navy-light:  #1e3448;
+  --rust:        #8b3a1e;
+  --rust-light:  #c05428;
+  --rust-dim:    #5a2010;
+  --gold:        #c9a84c;
+  --white:       #f5f2ec;
+  --gray:        #8a9aaa;
+  --gray-light:  #b0bec5;
+  --red:         #e74c3c;
+  --green:       #27ae60;
+  --border:      rgba(192,84,40,0.22);
+  --border-strong: rgba(192,84,40,0.48);
+  --radius:      8px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { background: var(--navy); color: var(--white); font-family: 'Barlow', sans-serif; font-size: 14px; min-height: 100vh; }
+
+.topbar { background: var(--navy-mid); border-bottom: 3px solid var(--rust-light); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 8px; }
+.topbar-brand { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--rust-light); letter-spacing: 2px; }
+.topbar-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
+.topbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.tabs { display: flex; background: var(--navy-mid); border-bottom: 1px solid var(--border); }
+.tab { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; cursor: pointer; color: var(--gray); border-bottom: 3px solid transparent; transition: all 0.2s; border: none; background: none; }
+.tab:hover { color: var(--rust-light); }
+.tab.active { color: var(--rust-light); border-bottom: 3px solid var(--rust-light); }
+
+.main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rust-dim); display: flex; align-items: center; gap: 8px; margin: 20px 0 12px; }
+.section-label::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
+
+.card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.full { grid-column: 1 / -1; }
+label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+input, select, textarea { width: 100%; background: var(--navy); border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--white); font-family: 'Barlow', sans-serif; font-size: 14px; padding: 9px 11px; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--rust-light); }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a9aaa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; padding-right: 30px; }
+select option { background: var(--navy-mid); }
+textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+.price-wrap { position: relative; }
+.price-wrap::before { content: '$'; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--rust-light); font-weight: 600; }
+.price-wrap input { padding-left: 22px; }
+
+.pay-mode-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.pay-mode-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: transparent; color: var(--gray); cursor: pointer; transition: all 0.15s; }
+.pay-mode-btn.active { background: var(--rust-light); color: #fff; border-color: var(--rust-light); }
+
+.mat-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.mat-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border-strong); background: transparent; color: var(--gray); cursor: pointer; transition: all 0.15s; }
+.mat-tag.active { background: var(--rust-light); color: #fff; border-color: var(--rust-light); }
+
+.btn { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 9px 16px; border-radius: var(--radius); border: none; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.btn-rust { background: var(--rust-light); color: #fff; }
+.btn-rust:hover { background: #d06438; }
+.btn-rust:active { transform: scale(0.98); }
+.btn-outline { background: transparent; color: var(--rust-light); border: 1px solid var(--rust-light); }
+.btn-outline:hover { background: rgba(192,84,40,0.1); }
+.btn-ghost { background: var(--navy-light); color: var(--gray-light); border: 1px solid rgba(255,255,255,0.08); }
+.btn-ghost:hover { color: var(--white); }
+.btn-sm { padding: 5px 10px; font-size: 11px; }
+.btn-full { width: 100%; display: block; text-align: center; }
+.btn-row { display: flex; gap: 8px; }
+.btn-row .btn { flex: 1; }
+
+/* ── SIGNATURE ── */
+.sig-wrap { border: 2px dashed var(--rust-light); border-radius: var(--radius); background: #fff; position: relative; overflow: hidden; margin-bottom: 8px; }
+.sig-placeholder { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--rust-light); letter-spacing: 1px; text-transform: uppercase; pointer-events: none; opacity: 0.5; transition: opacity 0.2s; }
+.sig-wrap.signed .sig-placeholder { opacity: 0; }
+.sig-canvas { display: block; width: 100%; height: 130px; touch-action: none; cursor: crosshair; }
+.sig-clear-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); background: none; border: none; cursor: pointer; padding: 4px 0; margin-bottom: 10px; display: inline-block; }
+.sig-clear-btn:hover { color: var(--red); }
+
+/* ── AGREEMENT VIEW ── */
+#agreementView { display: none; }
+.agr { background: #fff; color: #1a1a1a; max-width: 780px; margin: 0 auto; font-family: 'Barlow', sans-serif; font-size: 12.5px; line-height: 1.65; box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+.agr-header { background: #0d1b2a; padding: 26px 32px; display: flex; justify-content: space-between; align-items: flex-start; }
+.agr-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #c9a84c; letter-spacing: 3px; }
+.agr-logo-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; color: #8a9aaa; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+.agr-doc-meta { text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: #b0bec5; line-height: 1.7; }
+.agr-doc-meta strong { color: #c9a84c; font-size: 13px; }
+.agr-body { padding: 28px 36px; }
+.agr-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #0d1b2a; letter-spacing: 2px; text-align: center; margin-bottom: 4px; }
+.agr-subtitle { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: #666; text-align: center; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.agr-parties { background: #f7f4ef; border-radius: 6px; padding: 14px 18px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.agr-party-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 4px; }
+.agr-party-name { font-size: 14px; font-weight: 700; color: #0d1b2a; }
+.agr-party-detail { font-size: 12px; color: #555; line-height: 1.5; }
+.agr-project-block { background: #f0ece3; border-left: 4px solid #c9a84c; padding: 12px 16px; margin-bottom: 18px; border-radius: 0 6px 6px 0; }
+.agr-project-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 4px; }
+.agr-project-value { font-size: 13px; color: #222; }
+.agr-section { margin-bottom: 16px; }
+.agr-section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #0d1b2a; border-bottom: 1px solid #e0d9cc; padding-bottom: 5px; margin-bottom: 8px; }
+.agr-section p { margin-bottom: 6px; color: #333; }
+.agr-section strong { color: #0d1b2a; }
+.agr-cite { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; color: #999; letter-spacing: 0.5px; }
+.agr-payment-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+.agr-payment-table th { background: #f0ece3; padding: 6px 10px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+.agr-payment-table td { padding: 7px 10px; border-bottom: 1px solid #f0ece3; color: #333; }
+.agr-notice-box { background: #fff8e8; border: 1px solid #e8d090; border-left: 4px solid #c9a84c; border-radius: 4px; padding: 10px 14px; margin: 12px 0; font-size: 12px; color: #555; }
+.agr-notice-box strong { color: #7a5000; display: block; margin-bottom: 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 0.5px; }
+.agr-sig-block { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 20px 36px; background: #f7f4ef; border-top: 2px solid #e0d9cc; }
+.agr-sig-col { }
+.agr-sig-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+.agr-sig-name { font-size: 13px; font-weight: 700; color: #0d1b2a; margin-bottom: 4px; }
+.agr-sig-line { border-bottom: 1px solid #999; height: 40px; margin-bottom: 4px; position: relative; }
+.agr-sig-line-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; color: #888; }
+.agr-sig-date-line { border-bottom: 1px solid #999; height: 28px; width: 60%; margin-bottom: 4px; }
+.agr-footer { background: #0d1b2a; padding: 12px 36px; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; color: #4a6278; text-align: center; letter-spacing: 0.5px; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--navy-light); border: 1px solid var(--rust-light); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 13px; padding: 9px 18px; border-radius: 20px; opacity: 0; transition: all 0.3s; z-index: 999; pointer-events: none; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media print {
+  .topbar, .tabs, #fieldView, .topbar-actions { display: none !important; }
+  #agreementView { display: block !important; }
+  body { background: #fff; }
+  .main { padding: 0; max-width: 100%; }
+  .agr { box-shadow: none; overflow: visible; }
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media (max-width: 560px) {
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .btn-row { flex-direction: column; }
+  .agr-parties { grid-template-columns: 1fr; }
+  .agr-sig-block { grid-template-columns: 1fr; gap: 20px; }
+  .agr-body { padding: 20px 18px; }
+  .agr-header { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-brand">⚒ Sub Agreement</div>
+    <div class="topbar-sub">Swedish Hammer LLC</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost btn-sm" onclick="saveJSON()">💾 Save</button>
+    <button class="btn btn-ghost btn-sm" onclick="loadJSON()">📂 Load</button>
+    <button class="btn btn-outline btn-sm" onclick="switchTab('agreement')">📄 Preview</button>
+    <button class="btn btn-rust btn-sm" onclick="printAgreement()">🖨 Print</button>
+    <input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleLoad(event)">
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" id="tabField" onclick="switchTab('field')">📋 Field Entry</button>
+  <button class="tab" id="tabAgreement" onclick="switchTab('agreement')">📄 Agreement</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     FIELD VIEW
+══════════════════════════════════════ -->
+<div id="fieldView">
+<div class="main">
+
+  <div class="section-label">Agreement Info</div>
+  <div class="card">
+    <div class="form-grid">
+      <div><label>Agreement Date</label><input type="date" id="agrDate" onchange="autoSave()"></div>
+      <div><label>Agreement Number</label><input type="text" id="agrNum" placeholder="SA-2026-001" oninput="autoSave()"></div>
+    </div>
+  </div>
+
+  <div class="section-label">Subcontractor Info</div>
+  <div class="card">
+    <div class="form-grid">
+      <div><label>Sub Name / Company</label><input type="text" id="subName" placeholder="Full name or company" oninput="autoSave()"></div>
+      <div><label>Phone</label><input type="tel" id="subPhone" placeholder="(720) 000-0000" oninput="autoSave()"></div>
+      <div><label>Email</label><input type="email" id="subEmail" placeholder="email@address.com" oninput="autoSave()"></div>
+      <div><label>Address</label><input type="text" id="subAddr" placeholder="123 Main St, City, CO" oninput="autoSave()"></div>
+      <div><label>License # (if applicable)</label><input type="text" id="subLicense" placeholder="License number" oninput="autoSave()"></div>
+      <div><label>Insurance / Policy #</label><input type="text" id="subInsurance" placeholder="Policy # or carrier" oninput="autoSave()"></div>
+      <div class="full"><label>Trade / Specialty</label><input type="text" id="subTrade" placeholder="e.g. Electrician, Tile Setter, Drywall, Painter..." oninput="autoSave()"></div>
+    </div>
+  </div>
+
+  <div class="section-label">Project Info</div>
+  <div class="card">
+    <div class="form-grid">
+      <div><label>Client / Property Owner</label><input type="text" id="clientName" placeholder="Property owner name" oninput="autoSave()"></div>
+      <div><label>Property Address</label><input type="text" id="propAddr" placeholder="123 Main St, Lafayette, CO" oninput="autoSave()"></div>
+      <div><label>Project Start Date</label><input type="date" id="startDate" onchange="autoSave()"></div>
+      <div><label>Estimated Completion</label><input type="date" id="endDate" onchange="autoSave()"></div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Scope of Work</label>
+      <textarea id="scopeWork" rows="4" placeholder="Describe exactly what the subcontractor will perform — be specific. This is the binding scope." oninput="autoSave()"></textarea>
+    </div>
+  </div>
+
+  <div class="section-label">Compensation</div>
+  <div class="card">
+    <div class="pay-mode-row">
+      <button class="pay-mode-btn active" id="payFlat" onclick="setPayMode('flat')">Flat Rate</button>
+      <button class="pay-mode-btn" id="payHourly" onclick="setPayMode('hourly')">Hourly Rate</button>
+      <button class="pay-mode-btn" id="payBoth" onclick="setPayMode('both')">Flat + Hourly</button>
+    </div>
+    <div id="payFlatFields" class="form-grid">
+      <div><label>Flat Contract Amount ($)</label><div class="price-wrap"><input type="number" id="flatAmt" placeholder="0.00" min="0" step="0.01" oninput="autoSave()"></div></div>
+      <div><label>Deposit % (if any)</label><input type="number" id="depositPct" placeholder="0" min="0" max="100" oninput="autoSave()"></div>
+    </div>
+    <div id="payHourlyFields" class="form-grid" style="display:none;">
+      <div><label>Hourly Rate ($)</label><div class="price-wrap"><input type="number" id="hourlyRate" placeholder="0.00" min="0" step="0.01" oninput="autoSave()"></div></div>
+      <div><label>Estimated Hours</label><input type="number" id="estHours" placeholder="0" min="0" step="0.5" oninput="autoSave()"></div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Payment Schedule / Terms</label>
+      <select id="paySchedule" onchange="autoSave()">
+        <option>50% deposit to start, balance on completion</option>
+        <option>100% on completion</option>
+        <option>Weekly — based on work completed</option>
+        <option>Milestone-based — per scope phases</option>
+        <option>Net 7 upon invoice</option>
+        <option>Net 14 upon invoice</option>
+        <option>Custom (see notes)</option>
+      </select>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Payment Method</label>
+      <select id="payMethod" onchange="autoSave()">
+        <option>Check</option>
+        <option>Zelle</option>
+        <option>Venmo</option>
+        <option>Cash</option>
+        <option>ACH / Bank Transfer</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section-label">Materials</div>
+  <div class="card">
+    <label style="margin-bottom:8px;">Who provides materials?</label>
+    <div class="mat-tags" id="matTags">
+      <button class="mat-tag active" onclick="setMat(this,'sh')">Swedish Hammer provides all</button>
+      <button class="mat-tag" onclick="setMat(this,'sub')">Subcontractor provides all</button>
+      <button class="mat-tag" onclick="setMat(this,'split')">Split — see notes below</button>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Material Notes</label>
+      <textarea id="matNotes" rows="2" placeholder="Describe any specific material responsibilities, supplier requirements, or budget limits..." oninput="autoSave()"></textarea>
+    </div>
+  </div>
+
+  <div class="section-label">Additional Terms</div>
+  <div class="card">
+    <div class="form-grid">
+      <div>
+        <label>Warranty Period</label>
+        <select id="warrantyPeriod" onchange="autoSave()">
+          <option value="90 days">90 Days</option>
+          <option value="6 months">6 Months</option>
+          <option value="1 year" selected>1 Year</option>
+          <option value="2 years">2 Years</option>
+          <option value="none">No Warranty Required</option>
+        </select>
+      </div>
+      <div>
+        <label>Dispute Resolution</label>
+        <select id="disputeRes" onchange="autoSave()">
+          <option value="mediation">Mediation then Boulder County Court</option>
+          <option value="arbitration">Binding Arbitration — Boulder County</option>
+          <option value="court">Boulder County District Court</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Special Terms / Additional Notes</label>
+      <textarea id="specialTerms" rows="3" placeholder="Any job-specific requirements, safety rules, site access restrictions, sequencing requirements..." oninput="autoSave()"></textarea>
+    </div>
+  </div>
+
+  <div class="section-label">Signatures</div>
+  <div class="card">
+    <div class="form-grid" style="margin-bottom:14px;">
+      <div>
+        <label>Contractor Signature (Calle Ekstrom)</label>
+        <div class="sig-wrap" id="sigWrap1">
+          <span class="sig-placeholder">Sign here</span>
+          <canvas class="sig-canvas" id="sigCanvas1"></canvas>
+        </div>
+        <button class="sig-clear-btn" onclick="clearSig(1)">✕ Clear</button>
+      </div>
+      <div>
+        <label>Subcontractor Signature</label>
+        <div class="sig-wrap" id="sigWrap2">
+          <span class="sig-placeholder">Sign here</span>
+          <canvas class="sig-canvas" id="sigCanvas2"></canvas>
+        </div>
+        <button class="sig-clear-btn" onclick="clearSig(2)">✕ Clear</button>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-rust btn-full" onclick="finalizeAndPrint()">Finalize &amp; Print Agreement</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     AGREEMENT VIEW
+══════════════════════════════════════ -->
+<div id="agreementView">
+<div class="main">
+<div class="agr" id="agrPrintArea">
+
+  <div class="agr-header">
+    <div>
+      <div class="agr-logo">⚒ Swedish Hammer LLC</div>
+      <div class="agr-logo-sub">Licensed General Contractor · Boulder County, CO</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;color:#8a9aaa;margin-top:3px;">720-580-3827 · service@swedishhammer.com · swedishhammer.com</div>
+    </div>
+    <div class="agr-doc-meta">
+      <strong id="av-agrNum">SA-DRAFT</strong><br>
+      <span id="av-agrDate"></span><br>
+      <span style="font-size:10px;color:#4a6278;">Colorado — Boulder County</span>
+    </div>
+  </div>
+
+  <div class="agr-body">
+    <div class="agr-title">Subcontractor Agreement</div>
+    <div class="agr-subtitle">Independent Contractor — Not an Employment Agreement</div>
+
+    <!-- PARTIES -->
+    <div class="agr-parties">
+      <div>
+        <div class="agr-party-label">Contractor (Principal)</div>
+        <div class="agr-party-name">Swedish Hammer LLC</div>
+        <div class="agr-party-detail">Calle Ekstrom<br>Lafayette, CO<br>720-580-3827<br>service@swedishhammer.com</div>
+      </div>
+      <div>
+        <div class="agr-party-label">Subcontractor</div>
+        <div class="agr-party-name" id="av-subName">—</div>
+        <div class="agr-party-detail" id="av-subDetail">—</div>
+      </div>
+    </div>
+
+    <!-- PROJECT -->
+    <div class="agr-project-block">
+      <div class="agr-project-label">Project</div>
+      <div class="agr-project-value" id="av-project">—</div>
+    </div>
+
+    <!-- 1. SCOPE -->
+    <div class="agr-section">
+      <div class="agr-section-title">1. Scope of Work</div>
+      <p>Subcontractor agrees to furnish all labor, tools, and supervision necessary to complete the following scope of work at the project address listed above:</p>
+      <div style="background:#f7f4ef;border-left:3px solid #c9a84c;padding:10px 14px;margin:8px 0;font-size:13px;color:#222;line-height:1.6;" id="av-scope">—</div>
+      <p>Work not listed above is excluded from this agreement and requires a written change order signed by both parties before commencement. Subcontractor shall complete all work in a good and workmanlike manner consistent with industry standards and all applicable building codes.</p>
+    </div>
+
+    <!-- 2. COMPENSATION -->
+    <div class="agr-section">
+      <div class="agr-section-title">2. Compensation &amp; Payment</div>
+      <div id="av-compensation"></div>
+      <p style="margin-top:8px;">Payment is contingent upon satisfactory completion of the scope of work described above. Swedish Hammer LLC reserves the right to withhold payment for work that does not meet the workmanship standard described herein or that requires correction. Subcontractor shall submit an invoice prior to final payment.</p>
+    </div>
+
+    <!-- 3. MATERIALS -->
+    <div class="agr-section">
+      <div class="agr-section-title">3. Materials</div>
+      <div id="av-materials"></div>
+    </div>
+
+    <!-- 4. INDEPENDENT CONTRACTOR -->
+    <div class="agr-section">
+      <div class="agr-section-title">4. Independent Contractor Status</div>
+      <p>Subcontractor is an independent contractor and not an employee of Swedish Hammer LLC. This agreement is governed by <strong>C.R.S. § 8-70-115</strong> (Colorado Employment Security Act). Subcontractor: (a) is free from control and direction in the performance of services, both under this agreement and in fact; (b) is customarily engaged in an independent trade, occupation, or business related to the work performed; and (c) retains the right to perform services for other clients during the term of this agreement.</p>
+      <p>Subcontractor is solely responsible for all federal and state income taxes, self-employment taxes, and any other taxes arising from compensation paid under this agreement. Swedish Hammer LLC will issue a Form 1099 if total compensation exceeds $600 in a calendar year. No workers' compensation, unemployment insurance, or employee benefits of any kind are provided under this agreement.</p>
+      <div class="agr-notice-box">
+        <strong>Note: Colorado Classification Standard</strong>
+        This agreement is structured to satisfy the Modified ABC Test under Colorado law (C.R.S. § 8-70-115). The parties acknowledge this is a bona fide independent contractor relationship. The actual day-to-day relationship shall be consistent with the terms above.
+      </div>
+    </div>
+
+    <!-- 5. INSURANCE -->
+    <div class="agr-section">
+      <div class="agr-section-title">5. Insurance Requirements</div>
+      <p>Subcontractor shall maintain, at a minimum, the following insurance throughout the duration of this project:</p>
+      <table class="agr-payment-table">
+        <tr><th>Coverage Type</th><th>Minimum Limit</th></tr>
+        <tr><td>General Liability</td><td>$1,000,000 per occurrence / $2,000,000 aggregate</td></tr>
+        <tr><td>Workers' Compensation</td><td>As required by Colorado law (if employing workers)</td></tr>
+        <tr><td>Auto Liability (if applicable)</td><td>$500,000 combined single limit</td></tr>
+      </table>
+      <p>Subcontractor shall provide proof of insurance upon request. Swedish Hammer LLC shall be listed as an additional insured on general liability policies. Subcontractor's current policy: <strong><span id="av-insurance">See below</span></strong>.</p>
+    </div>
+
+    <!-- 6. WORKMANSHIP & WARRANTY -->
+    <div class="agr-section">
+      <div class="agr-section-title">6. Workmanship Standard &amp; Warranty</div>
+      <p>All work shall be performed in a skilled, professional manner consistent with industry standards for the trade. Subcontractor warrants all labor against defects in workmanship for <strong><span id="av-warranty">1 year</span></strong> from the date of completion. During the warranty period, Subcontractor shall correct any defects in workmanship at no additional cost to Swedish Hammer LLC.</p>
+      <p>This warranty does not cover damage caused by owner misuse, modifications by others, normal wear and tear, or acts of nature. Materials are covered by the respective manufacturer's warranty.</p>
+    </div>
+
+    <!-- 7. LIEN WAIVER -->
+    <div class="agr-section">
+      <div class="agr-section-title">7. Mechanic's Lien Rights &amp; Waiver</div>
+      <p>Subcontractor acknowledges lien rights exist under <strong>C.R.S. § 38-22-101 et seq.</strong> (Colorado General Mechanics' Lien Law). Upon receipt of final payment, Subcontractor agrees to execute a lien waiver releasing all mechanic's lien rights against the project property for work performed under this agreement. Subcontractor shall not file any lien against the property so long as payments are made in accordance with this agreement.</p>
+      <p>Subcontractor shall not solicit, hire, or enter into any agreement with any lower-tier subcontractor or supplier without prior written approval from Swedish Hammer LLC. Subcontractor is responsible for paying all lower-tier subcontractors and suppliers it engages.</p>
+    </div>
+
+    <!-- 8. CONFIDENTIALITY -->
+    <div class="agr-section">
+      <div class="agr-section-title">8. Client Confidentiality</div>
+      <p>Subcontractor acknowledges that in the course of performing work under this agreement, Subcontractor may have access to Swedish Hammer LLC's client information, project details, pricing, and business relationships (collectively, "Confidential Information"). Subcontractor agrees:</p>
+      <p>(a) Not to directly solicit, contact, or contract with any Swedish Hammer LLC client identified through work performed under this or any prior agreement, for a period of <strong>24 months</strong> after completion of the work, without prior written consent from Swedish Hammer LLC.</p>
+      <p>(b) To keep all Confidential Information strictly confidential and not to disclose it to any third party.</p>
+      <p>(c) Not to use Confidential Information for any purpose other than performing the work under this agreement.</p>
+      <div class="agr-notice-box">
+        <strong>Colorado Law Notice — C.R.S. § 8-2-113 (HB 22-1317)</strong>
+        This clause is a confidentiality provision protecting Swedish Hammer LLC's client relationships and business information, not a non-compete or customer non-solicitation agreement subject to C.R.S. § 8-2-113. It does not restrict Subcontractor from working in any trade or geographic area, or from obtaining clients through independent means. This clause is enforceable under Colorado law as a reasonable confidentiality protection.
+      </div>
+    </div>
+
+    <!-- 9. SAFETY -->
+    <div class="agr-section">
+      <div class="agr-section-title">9. Safety &amp; Compliance</div>
+      <p>Subcontractor is responsible for the safety of its own employees and for compliance with all applicable OSHA regulations, Colorado safety laws, and project-specific safety requirements. Subcontractor shall maintain a clean and safe work area. Swedish Hammer LLC may remove any Subcontractor employee from the project for cause, including safety violations.</p>
+      <p>Subcontractor shall comply with all applicable federal, state, and local laws and obtain all permits and licenses required for the scope of work unless expressly agreed otherwise in writing.</p>
+    </div>
+
+    <!-- 10. CHANGE ORDERS -->
+    <div class="agr-section">
+      <div class="agr-section-title">10. Changes &amp; Extra Work</div>
+      <p>No changes to the scope of work or compensation shall be binding unless documented in a written change order signed by both parties prior to commencement of the changed work. Verbal authorizations are not binding. Subcontractor shall not perform work outside the agreed scope without a signed change order and shall not be entitled to additional compensation for unauthorized extra work.</p>
+    </div>
+
+    <!-- 11. TERMINATION -->
+    <div class="agr-section">
+      <div class="agr-section-title">11. Termination</div>
+      <p>Either party may terminate this agreement with <strong>48 hours written notice</strong> for any reason. Swedish Hammer LLC may terminate immediately and without notice for cause, including but not limited to: failure to perform work in a workmanlike manner, safety violations, failure to maintain required insurance, or abandonment of the project. In the event of termination, Subcontractor shall be compensated for work satisfactorily completed to the date of termination, less any costs incurred by Swedish Hammer LLC to complete or correct the work.</p>
+    </div>
+
+    <!-- 12. DISPUTE RESOLUTION -->
+    <div class="agr-section">
+      <div class="agr-section-title">12. Dispute Resolution &amp; Governing Law</div>
+      <p>This agreement shall be governed by the laws of the State of Colorado. The parties agree to attempt resolution of any dispute through good-faith negotiation first. If negotiation fails within 30 days, disputes shall be resolved by: <strong><span id="av-dispute">mediation, then Boulder County District Court</span></strong>.</p>
+      <p>Venue for any legal action shall be Boulder County, Colorado. The parties expressly agree that Colorado law governs this agreement consistent with <strong>C.R.S. § 8-2-113(5)</strong> (choice-of-law requirement for Colorado workers).</p>
+    </div>
+
+    <!-- 13. GENERAL -->
+    <div class="agr-section">
+      <div class="agr-section-title">13. General Provisions</div>
+      <p><strong>Entire Agreement:</strong> This agreement constitutes the entire agreement between the parties regarding the subject matter herein and supersedes all prior negotiations, representations, or agreements.</p>
+      <p><strong>Severability:</strong> If any provision of this agreement is found unenforceable under Colorado law, the remaining provisions remain in full force and effect.</p>
+      <p><strong>Amendment:</strong> This agreement may only be amended in writing signed by both parties.</p>
+      <p><strong>No Assignment:</strong> Subcontractor may not assign this agreement or subcontract any portion of the work without prior written consent of Swedish Hammer LLC.</p>
+    </div>
+
+    <!-- SPECIAL TERMS -->
+    <div class="agr-section" id="av-specialTermsSection" style="display:none;">
+      <div class="agr-section-title">14. Special Terms</div>
+      <div id="av-specialTerms" style="color:#333;line-height:1.6;"></div>
+    </div>
+
+  </div><!-- end agr-body -->
+
+  <!-- SIGNATURES -->
+  <div class="agr-sig-block">
+    <div class="agr-sig-col">
+      <div class="agr-sig-label">Swedish Hammer LLC (Contractor)</div>
+      <div class="agr-sig-name">Calle Ekstrom</div>
+      <div class="agr-sig-line" id="av-sig1Wrap">
+        <!-- Sig image rendered here -->
+      </div>
+      <div class="agr-sig-line-label">Signature</div>
+      <div class="agr-sig-date-line"></div>
+      <div class="agr-sig-line-label">Date</div>
+    </div>
+    <div class="agr-sig-col">
+      <div class="agr-sig-label">Subcontractor</div>
+      <div class="agr-sig-name" id="av-subSigName">—</div>
+      <div class="agr-sig-line" id="av-sig2Wrap">
+        <!-- Sig image rendered here -->
+      </div>
+      <div class="agr-sig-line-label">Signature</div>
+      <div class="agr-sig-date-line"></div>
+      <div class="agr-sig-line-label">Date</div>
+    </div>
+  </div>
+
+  <div class="agr-footer">
+    Swedish Hammer LLC · 720-580-3827 · service@swedishhammer.com · Boulder County, CO · License #: [INSERT]<br>
+    This agreement was prepared using Swedish Hammer LLC's standard subcontractor agreement template. This document does not constitute legal advice. Consult an attorney for legal guidance.
+  </div>
+
+</div><!-- end agr -->
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+const STORAGE_KEY = 'sh_sub_agreement';
+let payMode = 'flat';
+let matMode = 'sh';
+let sig1Drawn = false, sig2Drawn = false;
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+window.onload = () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('agrDate').value = today;
+  document.getElementById('startDate').value = today;
+  generateAgrNum();
+  initCanvas(1); initCanvas(2);
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const d = JSON.parse(saved);
+      if (d && d.subName && confirm('Resume draft agreement for ' + d.subName + '?')) {
+        restoreState(d); return;
+      }
+    }
+  } catch(e) {}
+};
+
+function generateAgrNum() {
+  const d = new Date();
+  document.getElementById('agrNum').value = 'SA-' + d.getFullYear() +
+    String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-001';
+}
+
+// ══════════════════════════════════════
+// TABS
+// ══════════════════════════════════════
+function switchTab(tab) {
+  document.getElementById('tabField').classList.toggle('active', tab === 'field');
+  document.getElementById('tabAgreement').classList.toggle('active', tab === 'agreement');
+  document.getElementById('fieldView').style.display = tab === 'field' ? 'block' : 'none';
+  document.getElementById('agreementView').style.display = tab === 'agreement' ? 'block' : 'none';
+  if (tab === 'agreement') renderAgreement();
+}
+
+// ══════════════════════════════════════
+// PAY MODE
+// ══════════════════════════════════════
+function setPayMode(mode) {
+  payMode = mode;
+  ['flat','hourly','both'].forEach(m => {
+    document.getElementById('pay' + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle('active', m === mode);
+  });
+  document.getElementById('payFlatFields').style.display = (mode === 'flat' || mode === 'both') ? 'grid' : 'none';
+  document.getElementById('payHourlyFields').style.display = (mode === 'hourly' || mode === 'both') ? 'grid' : 'none';
+  autoSave();
+}
+
+// ══════════════════════════════════════
+// MATERIALS
+// ══════════════════════════════════════
+function setMat(el, mode) {
+  matMode = mode;
+  document.querySelectorAll('.mat-tag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  autoSave();
+}
+
+// ══════════════════════════════════════
+// SIGNATURE CANVASES
+// ══════════════════════════════════════
+function initCanvas(n) {
+  const canvas = document.getElementById('sigCanvas' + n);
+  const ctx = canvas.getContext('2d');
+  let drawing = false, lastX = 0, lastY = 0;
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.getBoundingClientRect().width || 280;
+    canvas.width = w * dpr; canvas.height = 130 * dpr;
+    ctx.scale(dpr, dpr); ctx.strokeStyle = '#0d1b2a'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  }
+  resize();
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    if (e.touches) return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function mark() { if (n === 1) sig1Drawn = true; else sig2Drawn = true; document.getElementById('sigWrap' + n).classList.add('signed'); }
+
+  canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); lastX=p.x; lastY=p.y; });
+  canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; mark(); });
+  canvas.addEventListener('mouseup', () => drawing = false);
+  canvas.addEventListener('mouseleave', () => drawing = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); lastX=p.x; lastY=p.y; }, {passive:false});
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; mark(); }, {passive:false});
+  canvas.addEventListener('touchend', () => drawing = false);
+  window.addEventListener('resize', resize);
+}
+
+function clearSig(n) {
+  const canvas = document.getElementById('sigCanvas' + n);
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (n === 1) sig1Drawn = false; else sig2Drawn = false;
+  document.getElementById('sigWrap' + n).classList.remove('signed');
+}
+
+// ══════════════════════════════════════
+// RENDER AGREEMENT
+// ══════════════════════════════════════
+function renderAgreement() {
+  readFields();
+  const state = collectState();
+
+  // Header
+  document.getElementById('av-agrNum').textContent = state.agrNum || 'SA-DRAFT';
+  const ds = state.agrDate ? new Date(state.agrDate + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
+  document.getElementById('av-agrDate').textContent = ds ? 'Date: ' + ds : '';
+
+  // Parties
+  document.getElementById('av-subName').textContent = state.subName || '—';
+  document.getElementById('av-subSigName').textContent = state.subName || '—';
+  const subDetail = [state.subAddr, state.subPhone, state.subEmail, state.subLicense ? 'Lic: ' + state.subLicense : ''].filter(Boolean).join('\n');
+  document.getElementById('av-subDetail').innerHTML = escHtml(subDetail).replace(/\n/g,'<br>');
+
+  // Project
+  const startStr = state.startDate ? new Date(state.startDate + 'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
+  const endStr = state.endDate ? new Date(state.endDate + 'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : 'TBD';
+  document.getElementById('av-project').innerHTML = `<strong>${escHtml(state.clientName||'—')}</strong> · ${escHtml(state.propAddr||'—')}<br><span style="font-size:12px;color:#666;">Start: ${escHtml(startStr)} · Est. Completion: ${escHtml(endStr)} · Trade: ${escHtml(state.subTrade||'—')}</span>`;
+
+  // Scope
+  document.getElementById('av-scope').innerHTML = state.scopeWork ? escHtml(state.scopeWork).replace(/\n/g,'<br>') : '<em style="color:#999;">No scope entered</em>';
+
+  // Compensation
+  const compEl = document.getElementById('av-compensation');
+  let compHTML = '';
+  if (state.payMode === 'flat' || state.payMode === 'both') {
+    const flat = parseFloat(state.flatAmt) || 0;
+    const dep = state.depositPct ? Math.round(flat * (parseFloat(state.depositPct)/100) * 100)/100 : 0;
+    compHTML += `<p><strong>Flat Contract Amount:</strong> $${flat.toLocaleString('en-US',{minimumFractionDigits:2})}`;
+    if (dep > 0) compHTML += ` (Deposit: $${dep.toLocaleString('en-US',{minimumFractionDigits:2})} — ${state.depositPct}%)`;
+    compHTML += '</p>';
+  }
+  if (state.payMode === 'hourly' || state.payMode === 'both') {
+    compHTML += `<p><strong>Hourly Rate:</strong> $${parseFloat(state.hourlyRate||0).toFixed(2)}/hr`;
+    if (state.estHours) compHTML += ` · Estimated Hours: ${state.estHours}`;
+    compHTML += '</p>';
+  }
+  compHTML += `<p><strong>Payment Schedule:</strong> ${escHtml(state.paySchedule||'')}</p>`;
+  compHTML += `<p><strong>Payment Method:</strong> ${escHtml(state.payMethod||'')}</p>`;
+  compEl.innerHTML = compHTML;
+
+  // Materials
+  const matEl = document.getElementById('av-materials');
+  const matMap = { sh: 'Swedish Hammer LLC provides all materials. Subcontractor is responsible for labor only.', sub: 'Subcontractor provides all materials required for the scope of work. Subcontractor shall use materials of appropriate quality and submit receipts upon request.', split: 'Materials are provided as follows — see notes below.' };
+  matEl.innerHTML = `<p>${matMap[state.matMode] || matMap.sh}</p>` + (state.matNotes ? `<p style="margin-top:4px;color:#555;">${escHtml(state.matNotes)}</p>` : '');
+
+  // Insurance
+  document.getElementById('av-insurance').textContent = state.subInsurance || 'Certificate of insurance to be provided prior to project start';
+
+  // Warranty
+  document.getElementById('av-warranty').textContent = state.warrantyPeriod || '1 year';
+
+  // Dispute
+  const disputeMap = { mediation: 'mediation, then Boulder County District Court', arbitration: 'binding arbitration in Boulder County, Colorado', court: 'Boulder County District Court' };
+  document.getElementById('av-dispute').textContent = disputeMap[state.disputeRes] || disputeMap.mediation;
+
+  // Special terms
+  const stSection = document.getElementById('av-specialTermsSection');
+  if (state.specialTerms) {
+    stSection.style.display = 'block';
+    document.getElementById('av-specialTerms').innerHTML = escHtml(state.specialTerms).replace(/\n/g,'<br>');
+  } else {
+    stSection.style.display = 'none';
+  }
+
+  // Signatures
+  const sig1El = document.getElementById('av-sig1Wrap');
+  const sig2El = document.getElementById('av-sig2Wrap');
+  if (sig1Drawn) {
+    sig1El.innerHTML = `<img src="${document.getElementById('sigCanvas1').toDataURL()}" style="max-height:38px;max-width:100%;object-fit:contain;">`;
+  } else {
+    sig1El.innerHTML = '';
+  }
+  if (sig2Drawn) {
+    sig2El.innerHTML = `<img src="${document.getElementById('sigCanvas2').toDataURL()}" style="max-height:38px;max-width:100%;object-fit:contain;">`;
+  } else {
+    sig2El.innerHTML = '';
+  }
+}
+
+// ══════════════════════════════════════
+// FINALIZE
+// ══════════════════════════════════════
+function finalizeAndPrint() {
+  const subName = document.getElementById('subName').value.trim();
+  const scope = document.getElementById('scopeWork').value.trim();
+  if (!subName) { toast('Enter subcontractor name'); return; }
+  if (!scope) { toast('Enter scope of work'); return; }
+  if (!sig1Drawn) { toast('Contractor signature required'); return; }
+  if (!sig2Drawn) { toast('Subcontractor signature required'); return; }
+  renderAgreement();
+  switchTab('agreement');
+  setTimeout(() => window.print(), 400);
+}
+
+function printAgreement() {
+  renderAgreement();
+  document.getElementById('tabField').classList.remove('active');
+  document.getElementById('tabAgreement').classList.add('active');
+  document.getElementById('fieldView').style.display = 'none';
+  document.getElementById('agreementView').style.display = 'block';
+  setTimeout(() => window.print(), 400);
+}
+
+window.addEventListener('afterprint', () => {
+  document.getElementById('tabField').classList.add('active');
+  document.getElementById('tabAgreement').classList.remove('active');
+  document.getElementById('fieldView').style.display = 'block';
+  document.getElementById('agreementView').style.display = 'none';
+});
+
+// ══════════════════════════════════════
+// STATE COLLECT / SAVE / RESTORE
+// ══════════════════════════════════════
+function readFields() {}
+
+function collectState() {
+  const fields = ['agrDate','agrNum','subName','subPhone','subEmail','subAddr','subLicense',
+    'subInsurance','subTrade','clientName','propAddr','startDate','endDate','scopeWork',
+    'flatAmt','depositPct','hourlyRate','estHours','paySchedule','payMethod',
+    'matNotes','warrantyPeriod','disputeRes','specialTerms'];
+  const s = { payMode, matMode };
+  fields.forEach(f => { const el = document.getElementById(f); if (el) s[f] = el.value; });
+  return s;
+}
+
+function autoSave() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState())); } catch(e) {}
+}
+
+function restoreState(d) {
+  if (d.payMode) { payMode = d.payMode; setPayMode(d.payMode); }
+  if (d.matMode) {
+    matMode = d.matMode;
+    const matMap = { sh: 0, sub: 1, split: 2 };
+    const tags = document.querySelectorAll('.mat-tag');
+    tags.forEach(t => t.classList.remove('active'));
+    if (tags[matMap[d.matMode]]) tags[matMap[d.matMode]].classList.add('active');
+  }
+  const fields = ['agrDate','agrNum','subName','subPhone','subEmail','subAddr','subLicense',
+    'subInsurance','subTrade','clientName','propAddr','startDate','endDate','scopeWork',
+    'flatAmt','depositPct','hourlyRate','estHours','paySchedule','payMethod',
+    'matNotes','warrantyPeriod','disputeRes','specialTerms'];
+  fields.forEach(f => {
+    const el = document.getElementById(f);
+    if (!el || d[f] === undefined) return;
+    el.value = d[f];
+    if (el.tagName === 'SELECT') {
+      for (let i = 0; i < el.options.length; i++) {
+        if (el.options[i].value === d[f] || el.options[i].text === d[f]) { el.selectedIndex = i; break; }
+      }
+    }
+  });
+  autoSave();
+}
+
+function saveJSON() {
+  const data = collectState();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const name = (data.subName || 'sub-agreement').replace(/[^a-zA-Z0-9-]/g, '-');
+  a.href = url; a.download = name + '.json'; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+  toast('Saved: ' + a.download);
+}
+
+function loadJSON() { document.getElementById('fileInput').click(); }
+
+function handleLoad(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (!d || typeof d !== 'object') { alert('Invalid file'); return; }
+      restoreState(d); autoSave(); toast('Loaded: ' + file.name);
+    } catch(err) { alert('Failed to load: ' + err.message); }
+  };
+  reader.readAsText(file); e.target.value = '';
+}
+
+// ══════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+var _tt = null;
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  if (_tt) clearTimeout(_tt); _tt = setTimeout(() => { t.classList.remove('show'); _tt = null; }, 2800);
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw-subagr.js').catch(() => {});
+</script>
+</body>
+</html>
